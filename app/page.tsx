@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Analyzer from "@/components/analyzer";
+import AwarenessScore from "@/components/awareness-score";
 
 import { learningTracks } from "@/lib/lessons";
 
@@ -10,6 +11,9 @@ const tools = [
   ["/tools/phishing", "Phishing lab", "Practice spotting warning signs in fictional messages."],
   ["/tools/checklist", "Security checklist", "Track everyday account, device, and privacy habits."],
   ["/tools/url", "URL security checker", "Inspect a link's structure without visiting it."],
+  ["/tools/headers", "HTTP headers analyzer", "Evaluate pasted defensive response headers."],
+  ["/tools/tls", "TLS certificate checker", "Learn from a clearly labeled educational certificate example."],
+  ["/tools/coding", "Secure coding playground", "Compare insecure and safer coding patterns."],
 ] as const;
 const faq = [
   ["Is CyberShield free?", "Yes. It is a free practice project."],
@@ -49,8 +53,10 @@ export default function Home() {
         </ul>
       </section>
       <section id="tracks" className="border-t border-line py-14">
-        <h2>Learning tracks</h2>
-        <p className="mt-2 text-muted">Educational previews are available below. These are not published courses or certifications.</p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div><h2>Learning tracks</h2><p className="mt-2 text-muted">Original educational lessons and knowledge checks. These are not published courses or certifications.</p></div>
+          <Link className="btn" href="/learning">Open Learning Academy</Link>
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {learningTracks.map((track) => (
             <article key={track.name} className="rounded-xl border border-line bg-card p-5">
@@ -70,6 +76,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <AwarenessScore />
       <section className="border-t border-line py-14">
         <h2>Questions</h2>
         {faq.map(([q, a]) => (
